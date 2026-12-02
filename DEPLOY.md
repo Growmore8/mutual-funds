@@ -81,12 +81,13 @@ CloudPanel → site → SSL/TLS → New Let's Encrypt Certificate.
 ## 9. First login
 Admin: `admin@growthcapitalltd.com` / `ChangeMe!2026` → **change the password** immediately (Profile).
 
-## Updating later (Phases 4–5)
+## Updating later
+Live site user is **growthcapitalltd-mutualfunds** (not `funds`). Run as root in the
+Hostinger terminal — commands run as the site user, and `&&` stops on the first failure:
 ```bash
-cd /home/funds/htdocs/mutualfunds.growthcapitalltd.com
-git pull origin main
-composer install --no-dev --optimize-autoloader
-php artisan migrate --force
-php artisan config:cache && php artisan route:cache
-chown -R funds:funds .
+cd /home/growthcapitalltd-mutualfunds/htdocs/mutualfunds.growthcapitalltd.com && sudo -u growthcapitalltd-mutualfunds bash -c '
+git pull origin main &&
+composer install --no-dev --optimize-autoloader &&
+php artisan migrate --force &&
+php artisan config:cache && php artisan route:cache && php artisan view:clear'
 ```
