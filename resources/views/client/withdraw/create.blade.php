@@ -67,7 +67,8 @@
                         </div>
                         @forelse ($payoutMethods as $pm)
                             <label class="flex items-center gap-3 p-3 mb-2 rounded-xl border border-gray-200 hover:border-emerald-400 cursor-pointer has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50/40">
-                                <input type="radio" name="withdrawal_method_id" value="{{ $pm->id }}" required {{ $loop->first ? 'checked' : '' }} class="text-emerald-600">
+                                <input type="radio" name="withdrawal_method_id" value="{{ $pm->id }}" required {{ $loop->first ? 'checked' : '' }} class="text-emerald-600"
+                                       @change="recvLocal = {{ in_array($pm->type, ['upi','bank']) ? 'true' : 'false' }} && localCur !== 'USD'">
                                 <span class="w-9 h-9 rounded-lg grid place-items-center text-white shrink-0 {{ $pm->type==='crypto' ? 'bg-amber-500' : ($pm->type==='upi' ? 'bg-purple-500' : 'bg-blue-600') }}">
                                     <i class="fa-solid {{ $pm->type==='crypto' ? 'fa-coins' : ($pm->type==='upi' ? 'fa-mobile-screen' : 'fa-building-columns') }} text-sm"></i>
                                 </span>

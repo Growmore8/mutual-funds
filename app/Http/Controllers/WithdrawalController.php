@@ -42,8 +42,8 @@ class WithdrawalController extends Controller
 
         return view('client.withdraw.create', [
             'available' => $available,
-            // No crypto withdrawals — fiat payout (bank/UPI) only.
-            'payoutMethods' => $user->withdrawalMethods->where('type', '!=', 'crypto')->values(),
+            // Every saved payout method (bank, UPI and crypto wallets) is selectable.
+            'payoutMethods' => $user->withdrawalMethods->values(),
             'withdrawals' => $withdrawals,
             'purpose' => $purpose,
             'currency' => $currency,
