@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="h-full dark">
-@php $appName = \App\Models\Setting::get('app_name', 'GrowthCapital'); $brandV = \App\Models\Setting::get('brand_v', '1'); @endphp
+@php $appName = \App\Models\Setting::get('app_name', 'GrowCapital'); $brandV = \App\Models\Setting::get('brand_v', '1'); @endphp
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

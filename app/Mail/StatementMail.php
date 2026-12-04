@@ -27,7 +27,7 @@ class StatementMail extends Mailable
         $noReply = config('mail.from.address');
 
         return new Envelope(
-            subject: $this->subjectLine ?? ('Your GrowthCapital Mutual Fund statement · ' . $this->data['label']),
+            subject: $this->subjectLine ?? ('Your GrowCapital Mutual Fund statement · ' . $this->data['label']),
             replyTo: [new Address($noReply, config('mail.from.name') . ' (no-reply)')],
         );
     }
@@ -44,7 +44,7 @@ class StatementMail extends Mailable
         }
 
         return [
-            Attachment::fromData(fn () => $this->pdfBytes, 'GrowthCapital-Statement-' . $this->data['code'] . '.pdf')
+            Attachment::fromData(fn () => $this->pdfBytes, 'GrowCapital-Statement-' . $this->data['code'] . '.pdf')
                 ->withMime('application/pdf'),
         ];
     }

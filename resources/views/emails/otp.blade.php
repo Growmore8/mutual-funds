@@ -10,7 +10,7 @@
             <p style="font-size:15px;color:#5c6b80">Use the verification code below to confirm your email address. It expires in 10 minutes.</p>
             <div style="font-size:34px;font-weight:800;letter-spacing:8px;color:#0a1730;background:#f4f8fc;border-radius:10px;padding:16px;margin:18px 0">{{ $code }}</div>
             <p style="font-size:13px;color:#8aa0bd">If you didn't request this, you can ignore this email.</p>
-            <p style="font-size:12px;color:#8aa0bd;margin-top:24px">&copy; {{ date('Y') }} GrowthCapital Ltd · License 11064258</p>
+            <p style="font-size:12px;color:#8aa0bd;margin-top:24px">&copy; {{ date('Y') }} GrowCapital Ltd (formerly GrowthCapital) · License 11064258</p>
         </div>
     </div>
 </body>

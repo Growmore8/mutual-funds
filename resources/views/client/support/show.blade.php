@@ -22,7 +22,7 @@
                                 {!! nl2br(e($m->body)) !!}
                             </div>
                             <p class="text-[11px] text-gray-400 mt-1 {{ $m->is_admin ? '' : 'text-right' }}">
-                                {{ $m->is_admin ? 'GrowthCapital Support' : 'You' }} · {{ $m->created_at->diffForHumans() }}
+                                {{ $m->is_admin ? 'GrowCapital Support' : 'You' }} · {{ $m->created_at->diffForHumans() }}
                             </p>
                         </div>
                     </div>

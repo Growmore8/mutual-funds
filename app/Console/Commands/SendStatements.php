@@ -32,7 +32,7 @@ class SendStatements extends Command
                 ];
                 $pdf = $svc->pdfFromView('pdf.account-statement', $payload);
                 try {
-                    Mail::to($client->email)->send(new StatementMail($payload, $pdf?->output(), 'emails.statement-generic', 'Your GrowthCapital statement · ' . $label));
+                    Mail::to($client->email)->send(new StatementMail($payload, $pdf?->output(), 'emails.statement-generic', 'Your GrowCapital statement · ' . $label));
                     $sent++;
                 } catch (\Throwable $e) {
                     Log::error('Statement email failed for ' . $client->email . ': ' . $e->getMessage());

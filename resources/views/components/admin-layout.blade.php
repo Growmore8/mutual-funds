@@ -1,6 +1,6 @@
 @props(['title' => 'Admin'])
 @php
-    $appName = \App\Models\Setting::get('app_name', 'GrowthCapital');
+    $appName = \App\Models\Setting::get('app_name', 'GrowCapital');
     $brandV = \App\Models\Setting::get('brand_v', '1');
     $favicon = \App\Models\Setting::get('favicon_path', '/logo.png');
 @endphp

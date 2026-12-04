@@ -12,7 +12,7 @@ Route::get('/manifest.webmanifest', function () {
     $icon = \App\Models\Setting::get('app_icon_path', '/logo.png');
 
     return response()->json([
-        'name' => \App\Models\Setting::get('app_name', 'GrowthCapital'),
+        'name' => \App\Models\Setting::get('app_name', 'GrowCapital'),
         'short_name' => \App\Models\Setting::get('app_short_name', 'GC Fund'),
         'description' => 'Your managed mutual-fund pool account — invest, track daily profit, and withdraw.',
         'start_url' => '/app',

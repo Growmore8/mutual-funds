@@ -72,7 +72,7 @@
             <a href="{{ route('support.index') }}" class="mt-3 flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold"><i class="fa-solid fa-headset"></i> Contact Support</a>
         </div>
         <div class="text-xs text-gray-400 dark:text-gray-500 px-1">
-            <p class="font-semibold text-gray-600 dark:text-gray-300">GrowthCapital Ltd.</p>
+            <p class="font-semibold text-gray-600 dark:text-gray-300">GrowCapital Ltd.</p>
             <p>© {{ date('Y') }} All rights reserved.</p>
         </div>
     </div>

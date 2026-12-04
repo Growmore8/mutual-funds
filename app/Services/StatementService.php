@@ -165,6 +165,6 @@ class StatementService
 
     public function filename(array $data): string
     {
-        return 'GrowthCapital-Statement-' . $data['code'] . '-' . $data['start']->format('Ymd') . '-' . $data['end']->format('Ymd') . '.pdf';
+        return 'GrowCapital-Statement-' . $data['code'] . '-' . $data['start']->format('Ymd') . '-' . $data['end']->format('Ymd') . '.pdf';
     }
 }

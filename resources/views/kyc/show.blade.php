@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Verify your identity · GrowthCapital Funds</title>
+    <title>Verify your identity · GrowCapital Funds</title>
     <meta name="theme-color" content="#0a1730">
     <link rel="icon" href="/logo.png" type="image/png">
     <script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();</script>

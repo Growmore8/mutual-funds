@@ -9,7 +9,7 @@
             <h3 style="margin:0 0 14px;font-size:18px;color:#0a1730">Your account statement — {{ $data['label'] ?? '' }}</h3>
             <p style="font-size:15px">Hi {{ $data['name'] ?? 'there' }},</p>
             <p style="font-size:15px;color:#5c6b80;line-height:1.5">
-                Please find attached your GrowthCapital statement
+                Please find attached your GrowCapital statement
                 @if(!empty($data['start']) && !empty($data['end']))
                     for <strong>{{ $data['start']->format('d M Y') }} – {{ $data['end']->format('d M Y') }}</strong>
                 @endif
@@ -20,7 +20,7 @@
             @endunless
             <hr style="border:0;border-top:1px solid #e4e9f0;margin:24px 0">
             <p style="font-size:12px;color:#8aa0bd;margin:0">Client ID: {{ $data['code'] ?? '' }}. This is an automated message from an unattended mailbox — please do not reply.</p>
-            <p style="font-size:12px;color:#8aa0bd;margin-top:10px">&copy; {{ date('Y') }} GrowthCapital Ltd · All rights reserved.</p>
+            <p style="font-size:12px;color:#8aa0bd;margin-top:10px">&copy; {{ date('Y') }} GrowCapital Ltd (formerly GrowthCapital) · All rights reserved.</p>
         </div>
     </div>
 </body>

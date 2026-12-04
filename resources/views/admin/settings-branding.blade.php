@@ -15,7 +15,7 @@
             <div class="grid grid-cols-2 gap-4">
                 <div>
                     <label class="block text-sm font-medium text-gray-700">App name</label>
-                    <input name="app_name" value="{{ old('app_name', \App\Models\Setting::get('app_name', 'GrowthCapital')) }}" class="mt-1 w-full border-gray-300 rounded-md" required>
+                    <input name="app_name" value="{{ old('app_name', \App\Models\Setting::get('app_name', 'GrowCapital')) }}" class="mt-1 w-full border-gray-300 rounded-md" required>
                     <p class="text-xs text-gray-400 mt-1">Shown in headers, titles &amp; emails.</p>
                 </div>
                 <div>

@@ -311,7 +311,7 @@ class ClientController extends Controller
             if ($request->get('action') === 'email') {
                 $pdf = $svc->pdfFromView('pdf.account-statement', $payload);
                 try {
-                    Mail::to($client->email)->send(new StatementMail($payload, $pdf?->output(), 'emails.statement-generic', 'Your GrowthCapital statement · ' . $label));
+                    Mail::to($client->email)->send(new StatementMail($payload, $pdf?->output(), 'emails.statement-generic', 'Your GrowCapital statement · ' . $label));
                 } catch (\Throwable $e) {
                     return $request->wantsJson()
                         ? response()->json(['ok' => false, 'message' => 'Could not email statement.'], 500)
@@ -325,7 +325,7 @@ class ClientController extends Controller
 
             $pdf = $svc->pdfFromView('pdf.account-statement', $payload);
 
-            return $pdf ? $pdf->download('GrowthCapital-Statement-' . $client->clientCode() . '.pdf')
+            return $pdf ? $pdf->download('GrowCapital-Statement-' . $client->clientCode() . '.pdf')
                 : view('pdf.account-statement', $payload + ['print' => true]);
         }
 

@@ -53,7 +53,7 @@ class DatabaseSeeder extends Seeder
         // The central pool account (data synced from the trading server via API)
         PoolAccount::updateOrCreate(
             ['account_ref' => '800120'],
-            ['name' => 'GrowthCapital Pool', 'capacity' => 10000, 'balance' => 10000, 'equity' => 10000, 'currency' => 'USD', 'is_active' => true]
+            ['name' => 'GrowCapital Pool', 'capacity' => 10000, 'balance' => 10000, 'equity' => 10000, 'currency' => 'USD', 'is_active' => true]
         );
     }
 }

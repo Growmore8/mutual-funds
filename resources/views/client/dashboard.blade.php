@@ -349,7 +349,7 @@
             <div class="flex-1 grid place-items-center my-4">
                 <div class="w-20 h-20 rounded-full bg-emerald-500 grid place-items-center text-3xl shadow-lg shadow-emerald-500/30"><i class="fa-solid fa-dollar-sign"></i></div>
             </div>
-            <p class="text-xs text-gray-400 text-center">Thank you for being part of GrowthCapital</p>
+            <p class="text-xs text-gray-400 text-center">Thank you for being part of GrowCapital</p>
         </div>
     </div>
 

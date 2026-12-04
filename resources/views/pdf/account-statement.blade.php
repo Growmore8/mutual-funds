@@ -24,7 +24,7 @@
 <body>
 @isset($print)
     <div class="no-print" style="position:sticky;top:0;z-index:10;background:#0a1730;color:#fff;padding:12px 16px;text-align:center">
-        <span style="font-weight:bold;margin-right:8px">GrowthCapital Statement</span>
+        <span style="font-weight:bold;margin-right:8px">GrowCapital Statement</span>
         <button onclick="window.print()" style="cursor:pointer;border:0;background:#10b981;color:#fff;font-weight:bold;padding:9px 16px;border-radius:8px">⬇ Download / Save PDF</button>
         <button onclick="window.close()" style="cursor:pointer;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;padding:9px 16px;border-radius:8px;margin-left:6px">Close</button>
     </div>
@@ -107,7 +107,7 @@
         @endif
     @endforeach
 
-    <p class="sub" style="margin-top:24px">GrowthCapital Ltd · This statement is generated electronically and is valid without signature.</p>
+    <p class="sub" style="margin-top:24px">GrowCapital Ltd (formerly GrowthCapital) · This statement is generated electronically and is valid without signature.</p>
 </div>
 </body>
 </html>

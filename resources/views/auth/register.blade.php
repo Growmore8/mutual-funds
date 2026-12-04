@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="h-full dark">
-@php $appName = \App\Models\Setting::get('app_name', 'GrowthCapital'); $brandV = \App\Models\Setting::get('brand_v', '1'); $hero = \App\Models\Setting::get('login_hero_path'); @endphp
+@php $appName = \App\Models\Setting::get('app_name', 'GrowCapital'); $brandV = \App\Models\Setting::get('brand_v', '1'); $hero = \App\Models\Setting::get('login_hero_path'); @endphp
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -28,7 +28,7 @@
     <div class="w-full max-w-sm mx-auto px-6 pt-32 lg:pt-10 relative z-10" style="padding-bottom:max(2rem,env(safe-area-inset-bottom))">
             <div class="flex items-center gap-2 mb-6">
                 <img src="/logo.png?v={{ $brandV }}" class="w-9 h-9" onerror="this.style.display='none'">
-                <span class="text-xl font-extrabold tracking-wide text-white">{{ $appName }}</span>
+                <span class="leading-tight text-left"><span class="block text-xl font-extrabold tracking-wide text-white">{{ $appName }}</span><span class="block text-[11px] text-gray-300">formerly GrowthCapital</span></span>
             </div>
 
             <h1 class="text-2xl font-extrabold text-white">Create your account</h1>

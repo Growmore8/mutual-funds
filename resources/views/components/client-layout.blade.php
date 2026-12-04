@@ -1,6 +1,6 @@
 @props(['title' => 'Dashboard', 'embed' => false])
 @php
-    $appName = \App\Models\Setting::get('app_name', 'GrowthCapital');
+    $appName = \App\Models\Setting::get('app_name', 'GrowCapital');
     $appShort = \App\Models\Setting::get('app_short_name', 'GC Fund');
     $brandV = \App\Models\Setting::get('brand_v', '1');
     $favicon = \App\Models\Setting::get('favicon_path', '/logo.png');
@@ -177,7 +177,7 @@
                     <button title="Log out" class="w-8 h-8 grid place-items-center rounded-lg text-gray-400 hover:text-red-300 hover:bg-white/10"><i class="fa-solid fa-right-from-bracket"></i></button>
                 </form>
             </div>
-            <p class="text-[10px] text-gray-500 mt-2 px-1">GrowthCapital Ltd. · © {{ date('Y') }}</p>
+            <p class="text-[10px] text-gray-500 mt-2 px-1">GrowCapital Ltd (formerly GrowthCapital) · © {{ date('Y') }}</p>
         </div>
     </aside>
     @endunless

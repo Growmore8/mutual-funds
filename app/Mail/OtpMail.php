@@ -18,7 +18,7 @@ class OtpMail extends Mailable
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: 'Your GrowthCapital verification code');
+        return new Envelope(subject: 'Your GrowCapital verification code');
     }
 
     public function content(): Content

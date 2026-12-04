@@ -34,7 +34,7 @@
 <body>
 @isset($print)
     <div class="no-print" style="position:sticky;top:0;z-index:10;background:#0a1730;color:#fff;padding:12px 16px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap">
-        <span style="font-weight:bold;margin-right:6px">GrowthCapital Statement</span>
+        <span style="font-weight:bold;margin-right:6px">GrowCapital Statement</span>
         <button onclick="window.print()" style="cursor:pointer;border:0;background:#10b981;color:#fff;font-weight:bold;padding:9px 16px;border-radius:8px">⬇ Download / Save PDF</button>
         <button onclick="window.close()" style="cursor:pointer;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;padding:9px 16px;border-radius:8px">Close</button>
     </div>
@@ -106,7 +106,7 @@
     </table>
 
     <div class="foot">
-        GrowthCapital Ltd. — GrowthCapital Mutual Fund · © {{ date('Y') }} All rights reserved.<br>
+        GrowCapital Ltd (formerly GrowthCapital) — Mutual Fund · © {{ date('Y') }} All rights reserved.<br>
         This statement is generated automatically. Figures are indicative; floating PnL reflects open positions and changes with the market.
     </div>
 </div>

@@ -66,7 +66,7 @@ class StatementController extends Controller
         if ($request->get('action') === 'email') {
             $pdf = $svc->pdfFromView('pdf.account-statement', $payload);
             try {
-                Mail::to($user->email)->send(new StatementMail($payload, $pdf?->output(), 'emails.statement-generic', 'Your GrowthCapital statement · ' . $label));
+                Mail::to($user->email)->send(new StatementMail($payload, $pdf?->output(), 'emails.statement-generic', 'Your GrowCapital statement · ' . $label));
             } catch (\Throwable $e) {
                 \Illuminate\Support\Facades\Log::error('Statement email failed for ' . $user->email . ': ' . $e->getMessage());
                 if ($request->wantsJson()) {
@@ -84,7 +84,7 @@ class StatementController extends Controller
 
         $pdf = $svc->pdfFromView('pdf.account-statement', $payload);
         if ($pdf) {
-            return $pdf->download('GrowthCapital-Statement-' . $user->clientCode() . '.pdf');
+            return $pdf->download('GrowCapital-Statement-' . $user->clientCode() . '.pdf');
         }
 
         return view('pdf.account-statement', $payload + ['print' => true]);
