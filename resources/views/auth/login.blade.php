@@ -30,18 +30,18 @@
 @endif
 
 <div class="relative z-10 flex items-center justify-center lg:p-8 {{ $hero ? '' : 'auth-hero' }}" style="min-height:100vh;min-height:100dvh">
-    <div class="w-full lg:max-w-5xl lg:grid lg:grid-cols-2 lg:bg-white lg:rounded-3xl lg:shadow-2xl lg:overflow-hidden">
+    <div class="w-full lg:max-w-4xl lg:grid lg:grid-cols-2 lg:bg-white lg:rounded-3xl lg:shadow-2xl lg:overflow-hidden">
 
         {{-- FORM COLUMN --}}
-        <div class="flex flex-col justify-end lg:justify-center min-h-screen lg:min-h-0 lg:py-14">
-            <div class="w-full max-w-sm mx-auto px-6 lg:px-10 pt-40 lg:pt-0 relative z-10 text-center lg:text-left" style="padding-bottom:max(2.25rem,env(safe-area-inset-bottom))">
-                <div class="flex items-center justify-center lg:justify-start gap-2 mb-5 lg:mb-8">
+        <div class="flex flex-col justify-end lg:justify-center min-h-screen lg:min-h-0 lg:py-8">
+            <div class="w-full max-w-sm mx-auto px-6 lg:px-8 pt-40 lg:pt-0 relative z-10 text-center lg:text-left" style="padding-bottom:max(2.25rem,env(safe-area-inset-bottom))">
+                <div class="flex items-center justify-center lg:justify-start gap-2 mb-5 lg:mb-5">
                     <img src="/logo.png?v={{ $brandV }}" class="w-9 h-9" onerror="this.style.display='none'">
                     <span class="text-2xl lg:text-xl font-extrabold tracking-wide text-white lg:text-[#0a1730]">{{ $appName }}</span>
                 </div>
 
-                <h1 class="text-3xl font-extrabold text-white lg:text-[#0a1730] leading-tight drop-shadow lg:drop-shadow-none">Login to your account</h1>
-                <p class="text-sm text-gray-200 lg:text-gray-500 mt-2 mb-6 drop-shadow lg:drop-shadow-none">Enter your login information</p>
+                <h1 class="text-3xl lg:text-2xl font-extrabold text-white lg:text-[#0a1730] leading-tight drop-shadow lg:drop-shadow-none">Login to your account</h1>
+                <p class="text-sm text-gray-200 lg:text-gray-500 mt-2 mb-6 lg:mb-4 drop-shadow lg:drop-shadow-none">Enter your login information</p>
 
                 @if (session('status'))
                     <div class="mb-4 bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 lg:text-emerald-700 lg:bg-emerald-50 lg:border-emerald-200 text-sm rounded-lg p-3">{{ session('status') }}</div>
@@ -55,13 +55,13 @@
                     <div class="relative">
                         <i class="fa-solid fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"></i>
                         <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="username"
-                               class="ginput w-full pl-11 py-3 rounded-xl outline-none" placeholder="Email">
+                               class="ginput w-full pl-11 py-3 lg:py-2.5 rounded-xl outline-none" placeholder="Email">
                     </div>
 
                     <div class="relative" x-data="{ show: false }">
                         <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"></i>
                         <input id="password" :type="show ? 'text' : 'password'" name="password" required autocomplete="current-password"
-                               class="ginput w-full pl-11 pr-11 py-3 rounded-xl outline-none" placeholder="Password">
+                               class="ginput w-full pl-11 pr-11 py-3 lg:py-2.5 rounded-xl outline-none" placeholder="Password">
                         <button type="button" @click="show=!show" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"><i class="fa-solid" :class="show?'fa-eye-slash':'fa-eye'"></i></button>
                     </div>
 
@@ -74,12 +74,12 @@
                         @endif
                     </div>
 
-                    <button class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 rounded-xl transition mt-2">LOGIN</button>
+                    <button class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 lg:py-2.5 rounded-xl transition mt-2">LOGIN</button>
                 </form>
 
                 {{-- Biometric fast login --}}
                 <div id="bio-login-wrap" class="hidden mt-3">
-                    <button type="button" id="bio-login-btn" class="w-full border border-white/15 lg:border-gray-300 text-gray-200 lg:text-gray-700 font-medium py-3 rounded-xl flex items-center justify-center gap-2 hover:bg-white/5 lg:hover:bg-gray-50">
+                    <button type="button" id="bio-login-btn" class="w-full border border-white/15 lg:border-gray-300 text-gray-200 lg:text-gray-700 font-medium py-3 lg:py-2.5 rounded-xl flex items-center justify-center gap-2 hover:bg-white/5 lg:hover:bg-gray-50">
                         <i class="fa-solid fa-fingerprint text-emerald-400 lg:text-emerald-600"></i> Face ID / fingerprint
                     </button>
                     <p id="bio-login-msg" class="text-xs text-center text-red-400 mt-2 hidden"></p>
@@ -88,32 +88,32 @@
                 {{-- Fast login with PIN --}}
                 <div id="pin-login-wrap" class="hidden mt-3" x-data="{ open: false }">
                     <button type="button" @click="open=!open; if(open) $nextTick(()=>document.getElementById('pin-login-input').focus())"
-                            class="w-full border border-white/15 lg:border-gray-300 text-gray-200 lg:text-gray-700 font-medium py-3 rounded-xl flex items-center justify-center gap-2 hover:bg-white/5 lg:hover:bg-gray-50">
+                            class="w-full border border-white/15 lg:border-gray-300 text-gray-200 lg:text-gray-700 font-medium py-3 lg:py-2.5 rounded-xl flex items-center justify-center gap-2 hover:bg-white/5 lg:hover:bg-gray-50">
                         <i class="fa-solid fa-keyboard text-emerald-400 lg:text-emerald-600"></i> Login with PIN
                     </button>
                     <form x-show="open" x-transition method="POST" action="{{ route('pin.login') }}" class="mt-3" style="display:none">
                         @csrf
                         <input type="hidden" name="email" id="pin-login-email">
                         <input id="pin-login-input" name="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"
-                               class="ginput w-full text-center tracking-[0.6em] text-xl py-3 rounded-xl outline-none" placeholder="••••">
-                        <button class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 rounded-xl transition mt-2">Unlock &amp; login</button>
+                               class="ginput w-full text-center tracking-[0.6em] text-xl py-3 lg:py-2.5 rounded-xl outline-none" placeholder="••••">
+                        <button class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 lg:py-2.5 rounded-xl transition mt-2">Unlock &amp; login</button>
                         <p class="text-[11px] text-gray-500 text-center mt-2">Logs in <span id="pin-login-name" class="text-gray-400 lg:text-gray-600"></span> on this device.</p>
                     </form>
                 </div>
 
-                <div class="relative my-5 text-center"><span class="text-xs text-gray-400 lg:text-gray-500 bg-transparent lg:bg-white px-2 relative z-10">Or</span><div class="absolute inset-x-0 top-1/2 border-t border-white/10 lg:border-gray-200"></div></div>
+                <div class="relative my-5 lg:my-3 text-center"><span class="text-xs text-gray-400 lg:text-gray-500 bg-transparent lg:bg-white px-2 relative z-10">Or</span><div class="absolute inset-x-0 top-1/2 border-t border-white/10 lg:border-gray-200"></div></div>
 
                 <div class="grid grid-cols-2 gap-3">
-                    <a href="{{ route('oauth.redirect', 'google') }}" class="flex items-center justify-center gap-2 py-3 rounded-xl border border-white/15 lg:border-gray-300 hover:bg-white/5 lg:hover:bg-gray-50 text-sm font-medium text-gray-200 lg:text-gray-700">
+                    <a href="{{ route('oauth.redirect', 'google') }}" class="flex items-center justify-center gap-2 py-3 lg:py-2.5 rounded-xl border border-white/15 lg:border-gray-300 hover:bg-white/5 lg:hover:bg-gray-50 text-sm font-medium text-gray-200 lg:text-gray-700">
                         <i class="fa-brands fa-google text-[#ea4335]"></i> Google
                     </a>
-                    <button type="button" onclick="alert('Apple Sign-In is coming soon.')" class="flex items-center justify-center gap-2 py-3 rounded-xl border border-white/15 lg:border-gray-300 hover:bg-white/5 lg:hover:bg-gray-50 text-sm font-medium text-gray-200 lg:text-gray-700">
+                    <button type="button" onclick="alert('Apple Sign-In is coming soon.')" class="flex items-center justify-center gap-2 py-3 lg:py-2.5 rounded-xl border border-white/15 lg:border-gray-300 hover:bg-white/5 lg:hover:bg-gray-50 text-sm font-medium text-gray-200 lg:text-gray-700">
                         <i class="fa-brands fa-apple lg:text-gray-900"></i> Apple
                     </button>
                 </div>
 
                 @if (Route::has('register'))
-                    <p class="text-center text-sm text-gray-400 lg:text-gray-500 mt-6">Don't have an account? <a href="{{ route('register') }}" class="text-emerald-400 lg:text-emerald-600 font-semibold">Sign Up</a></p>
+                    <p class="text-center text-sm text-gray-400 lg:text-gray-500 mt-6 lg:mt-4">Don't have an account? <a href="{{ route('register') }}" class="text-emerald-400 lg:text-emerald-600 font-semibold">Sign Up</a></p>
                 @endif
             </div>
         </div>
