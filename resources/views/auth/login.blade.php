@@ -37,7 +37,7 @@
             <div class="w-full max-w-sm mx-auto px-6 lg:px-8 pt-40 lg:pt-0 relative z-10 text-center lg:text-left" style="padding-bottom:max(2.25rem,env(safe-area-inset-bottom))">
                 <div class="flex items-center justify-center lg:justify-start gap-2 mb-5 lg:mb-5">
                     <img src="/logo.png?v={{ $brandV }}" class="w-9 h-9" onerror="this.style.display='none'">
-                    <span class="leading-tight text-left"><span class="block text-2xl lg:text-xl font-extrabold tracking-wide text-white lg:text-[#0a1730]">{{ $appName }}</span><span class="block text-[11px] text-gray-300 lg:text-gray-500">formerly GrowthCapital</span></span>
+                    <span class="leading-tight text-left"><span class="block text-2xl lg:text-xl font-extrabold tracking-wide text-white lg:text-[#0a1730]">{{ $appName }}</span>@if (stripos($appName, 'growthcapital') === false)<span class="block text-[11px] text-gray-300 lg:text-gray-500">formerly GrowthCapital</span>@endif</span>
                 </div>
 
                 <h1 class="text-3xl lg:text-2xl font-extrabold text-white lg:text-[#0a1730] leading-tight drop-shadow lg:drop-shadow-none">Login to your account</h1>
