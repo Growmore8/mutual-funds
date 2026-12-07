@@ -2,154 +2,127 @@
 
 namespace App\Console\Commands;
 
-use App\Models\Deposit;
 use App\Models\PnlAllocation;
 use App\Models\PoolAccount;
 use App\Models\PoolSnapshot;
 use App\Models\Transaction;
 use Illuminate\Console\Command;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 
+/**
+ * Verifies PnL distribution using the SAME rules as PnlDistributor::distributeDelta():
+ *   - per FUND ACCOUNT (not per user),
+ *   - share = capital / the fund account's plan pool_amount (capped at 100%),
+ *   - capital counted only from deposits whose value_date <= the snapshot date,
+ *   - only active users.
+ * "Should be" is rebuilt snapshot-by-snapshot, so profit booked before a client's
+ * deposit started counting is correctly NOT expected for that client.
+ */
 class CheckDistribution extends Command
 {
-    protected $signature = 'pool:check {--date= : Y-m-d for the per-day view, defaults to today}';
+    protected $signature = 'pool:check {--date= : Only check snapshots of this day (Y-m-d); default = all-time}';
 
-    protected $description = 'Verify PnL distribution: per-day breakdown + an all-time correctness check (each client vs their share of the pool\'s cumulative realized PnL).';
+    protected $description = 'Verify PnL distribution per fund account against the distributor rules (join date, plan pool amount, ledger).';
 
     public function handle(): int
     {
-        $this->cumulativeCheck();
-        $this->line('');
-        $this->line('==================================================================');
-        $this->line('');
-        $this->dayCheck();
-
-        return self::SUCCESS;
-    }
-
-    /** The meaningful check: all-time profit vs share of the pool's cumulative realized PnL. */
-    private function cumulativeCheck(): void
-    {
-        $this->info('ALL-TIME correctness (each client vs share of pool cumulative realized PnL)');
-        $this->line('');
+        $onlyDate = $this->option('date') ? Carbon::parse($this->option('date'))->toDateString() : null;
+        $this->info($onlyDate ? "PnL distribution check for {$onlyDate}" : 'PnL distribution check (all-time)');
+        $problems = 0;
 
         foreach (PoolAccount::orderBy('account_ref')->get() as $pool) {
-            $cumulative = (float) $pool->distributed_pnl;
+            $snapshots = PoolSnapshot::where('pool_account_id', $pool->id)
+                ->when($onlyDate, fn ($q) => $q->whereDate('snapshot_date', $onlyDate))
+                ->orderBy('snapshot_date')->get();
 
-            $rows = Deposit::query()
-                ->join('users', 'users.id', '=', 'deposits.user_id')
-                ->leftJoin('account_types', 'account_types.id', '=', 'users.account_type_id')
+            $this->line('');
+            $this->line("── Pool {$pool->account_ref}  ·  CubeX realized booked: " . $this->fmt((float) $pool->distributed_pnl)
+                . '  ·  in snapshots checked: ' . $this->fmt((float) $snapshots->sum('pnl')));
+
+            foreach ($snapshots as $s) {
+                $this->line('   snapshot ' . $s->snapshot_date->toDateString() . '  pnl ' . $this->fmt((float) $s->pnl));
+            }
+
+            // Approved deposits into this pool, per fund account, with that account's plan.
+            $deposits = DB::table('deposits')
+                ->join('fund_accounts', 'fund_accounts.id', '=', 'deposits.fund_account_id')
+                ->join('users', 'users.id', '=', 'fund_accounts.user_id')
+                ->leftJoin('account_types', 'account_types.id', '=', 'fund_accounts.account_type_id')
                 ->where('deposits.pool_account_id', $pool->id)
                 ->where('deposits.status', 'approved')
-                ->where('users.status', 'active')
-                ->groupBy('deposits.user_id', 'users.name', 'account_types.pool_amount')
-                ->selectRaw('deposits.user_id as uid, users.name as name, SUM(deposits.amount) as capital, account_types.pool_amount as pool_amount')
-                ->get();
+                ->select('deposits.fund_account_id as faid', 'users.name', 'users.status as ustatus',
+                    'account_types.pool_amount', 'deposits.amount', 'deposits.value_date', 'deposits.approved_at')
+                ->get()
+                ->groupBy('faid');
 
-            if ($rows->isEmpty()) {
-                continue;
-            }
-
-            $this->line("── Pool {$pool->account_ref}  ·  cumulative realized PnL: " . $this->fmt($cumulative));
-            $this->line(sprintf('   %-22s %10s %7s %12s %12s %s', 'Client', 'Capital', 'Share', 'Should be', 'Actual(all)', ''));
-
-            foreach ($rows as $r) {
-                $poolAmount = (float) $r->pool_amount;
-                $weight = $poolAmount > 0 ? min(1.0, (float) $r->capital / $poolAmount) : 0.0;
-                $should = round($cumulative * $weight, 2);
-                $actual = round((float) Transaction::where('user_id', $r->uid)->where('type', 'profit')->sum('amount'), 2);
-                $flag = abs($should - $actual) >= 0.02 ? '  <-- WRONG' : '  ok';
-
-                $this->line(sprintf('   %-22s %10s %6s%% %12s %12s%s',
-                    substr($r->name, 0, 22),
-                    number_format((float) $r->capital, 2),
-                    rtrim(rtrim(number_format($weight * 100, 2), '0'), '.'),
-                    $this->fmt($should),
-                    $this->fmt($actual),
-                    $flag,
-                ));
-            }
-            $this->line('');
-        }
-    }
-
-    private function dayCheck(): void
-    {
-        $date = $this->option('date') ? Carbon::parse($this->option('date'))->toDateString() : now()->toDateString();
-        $this->info("PnL distribution check for {$date}");
-        $this->line('');
-
-        $snapshots = PoolSnapshot::with('poolAccount')->whereDate('snapshot_date', $date)->get();
-
-        if ($snapshots->isEmpty()) {
-            $this->warn("No pool snapshots for {$date} — nothing was synced/distributed that day.");
-
-            return;
-        }
-
-        foreach ($snapshots as $snap) {
-            $ref = $snap->poolAccount->account_ref ?? ('pool#' . $snap->pool_account_id);
-            $dayNet = (float) $snap->pnl;
-            $this->line("── Pool {$ref}  ·  day net PnL: " . $this->fmt($dayNet) . "  ·  floating: " . $this->fmt((float) $snap->floating_pnl));
-
-            // Clients invested in this pool as of the date.
-            $rows = Deposit::query()
-                ->join('users', 'users.id', '=', 'deposits.user_id')
-                ->leftJoin('account_types', 'account_types.id', '=', 'users.account_type_id')
-                ->where('deposits.pool_account_id', $snap->pool_account_id)
-                ->where('deposits.status', 'approved')
-                ->whereDate('deposits.value_date', '<=', $date)
-                ->where('users.status', 'active')
-                ->groupBy('deposits.user_id', 'users.name', 'account_types.pool_amount')
-                ->selectRaw('deposits.user_id as uid, users.name as name, SUM(deposits.amount) as capital, account_types.pool_amount as pool_amount')
-                ->get();
-
-            if ($rows->isEmpty()) {
+            if ($deposits->isEmpty()) {
                 $this->line('   (no clients invested in this pool)');
-                $this->line('');
                 continue;
             }
 
-            $this->line(sprintf('   %-22s %10s %7s %12s %12s %12s %s', 'Client', 'Capital', 'Share', 'Expected', 'Booked(txn)', 'Allocation', ''));
+            $this->line(sprintf('   %-20s %10s %9s %11s %19s %11s %11s %s',
+                'Client', 'Capital', 'Plan', 'Counts from', 'Should be', 'Allocated', 'Ledger', ''));
 
-            $sumExpected = 0;
-            $sumBooked = 0;
-            foreach ($rows as $r) {
-                $poolAmount = (float) $r->pool_amount;
-                $weight = $poolAmount > 0 ? min(1.0, (float) $r->capital / $poolAmount) : 0.0;
-                $expected = round($dayNet * $weight, 2);
+            foreach ($deposits as $faid => $deps) {
+                $first = $deps->first();
+                $poolAmount = (float) $first->pool_amount;
+                $active = $first->ustatus === 'active';
 
-                $booked = round((float) Transaction::where('user_id', $r->uid)
-                    ->where('type', 'profit')
-                    ->whereDate('created_at', $date)
-                    ->sum('amount'), 2);
+                // A deposit approved AFTER that day's snapshot was first synced may have
+                // caught only part of the day's closed trades, so build a range:
+                //   low  = only capital approved before the snapshot existed,
+                //   high = all capital with value_date <= that day.
+                $low = 0.0;
+                $high = 0.0;
+                foreach ($snapshots as $s) {
+                    $date = $s->snapshot_date->toDateString();
+                    $counted = $deps->filter(fn ($d) => $d->value_date && substr((string) $d->value_date, 0, 10) <= $date);
+                    $early = $counted->filter(fn ($d) => ! $d->approved_at || Carbon::parse($d->approved_at)->lte($s->created_at));
+                    if (! $active || $poolAmount <= 0) {
+                        continue;
+                    }
+                    $high += (float) $s->pnl * min(1.0, (float) $counted->sum('amount') / $poolAmount);
+                    $low += (float) $s->pnl * min(1.0, (float) $early->sum('amount') / $poolAmount);
+                }
+                [$low, $high] = [round(min($low, $high), 2), round(max($low, $high), 2)];
+                $should = $low === $high ? $this->fmt($high) : $this->fmt($low) . '..' . $this->fmt($high);
 
-                $alloc = round((float) PnlAllocation::where('user_id', $r->uid)
-                    ->where('pool_snapshot_id', $snap->id)
-                    ->sum('net_pnl'), 2);
+                $allocIds = PnlAllocation::where('fund_account_id', $faid)
+                    ->whereIn('pool_snapshot_id', $snapshots->pluck('id'))->pluck('id');
+                $allocated = round((float) PnlAllocation::whereIn('id', $allocIds)->sum('net_pnl'), 2);
+                $ledger = round((float) Transaction::where('type', 'profit')->whereIn('pnl_allocation_id', $allocIds)->sum('amount'), 2);
 
-                $flag = abs($expected - $booked) >= 0.02 ? '  <-- MISMATCH' : '  ok';
+                // Each intraday delta is rounded to the cent, so allow a few cents of drift.
+                $flag = '  ok';
+                if (abs($allocated - $ledger) >= 0.02) {
+                    $flag = '  <-- LEDGER ≠ ALLOCATION';
+                } elseif ($allocated < $low - 0.05 || $allocated > $high + 0.05) {
+                    $flag = '  <-- CHECK';
+                }
+                if ($flag !== '  ok') {
+                    $problems++;
+                }
 
-                $this->line(sprintf('   %-22s %10s %6s%% %12s %12s %12s%s',
-                    substr($r->name, 0, 22),
-                    number_format((float) $r->capital, 2),
-                    rtrim(rtrim(number_format($weight * 100, 2), '0'), '.'),
-                    $this->fmt($expected),
-                    $this->fmt($booked),
-                    $this->fmt($alloc),
+                $this->line(sprintf('   %-20s %10s %9s %11s %19s %11s %11s%s',
+                    substr($first->name, 0, 20) . ($active ? '' : ' (inactive)'),
+                    number_format((float) $deps->sum('amount'), 2),
+                    number_format($poolAmount, 0),
+                    substr((string) $deps->min('value_date'), 0, 10) ?: '-',
+                    $should,
+                    $this->fmt($allocated),
+                    $this->fmt($ledger),
                     $flag,
                 ));
-
-                $sumExpected += $expected;
-                $sumBooked += $booked;
             }
-
-            $this->line(sprintf('   %-22s %10s %7s %12s %12s', 'TOTAL', '', '', $this->fmt(round($sumExpected, 2)), $this->fmt(round($sumBooked, 2))));
-            $this->line('');
         }
 
-        $this->info('Legend: Expected = pool day net × share (NAIVE — ignores join date & multi-day, so MISMATCH here is often a false alarm).');
-        $this->info('Reliable signal = Booked vs Allocation (those should always match). Use the ALL-TIME check above for true correctness.');
+        $this->line('');
+        $this->info($problems ? "{$problems} fund account(s) need a look." : 'All fund accounts match.');
+        $this->line('Should be = Σ snapshot pnl × (capital counted by that date ÷ plan pool amount); a range when a deposit was approved mid-day.');
+        $this->line('Allocated = pnl_allocations. Ledger = profit transactions (must equal Allocated).');
+
+        return self::SUCCESS;
     }
 
     private function fmt(float $n): string
