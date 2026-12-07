@@ -106,7 +106,7 @@
     </table>
 
     <div class="foot">
-        GrowCapital Ltd (formerly GrowthCapital) — Mutual Fund · © {{ date('Y') }} All rights reserved.<br>
+        GrowCapital Ltd — Mutual Fund · © {{ date('Y') }} All rights reserved.<br>
         This statement is generated automatically. Figures are indicative; floating PnL reflects open positions and changes with the market.
     </div>
 </div>

@@ -23,14 +23,14 @@
             <a href="/" class="mb-6 text-center">
                 <img src="/logo.png" alt="GrowCapital" class="w-16 h-16 mx-auto mb-2" onerror="this.style.display='none'">
                 <div class="text-2xl font-bold text-[#0a1730] dark:text-white">{{ \App\Models\Setting::get('app_name', 'GrowCapital') }}</div>
-                <p class="text-xs text-gray-400">Mutual Funds · formerly GrowthCapital</p>
+                <p class="text-xs text-gray-400">Mutual Funds</p>
             </a>
 
             <div class="w-full sm:max-w-md px-6 py-6 bg-white shadow-xl rounded-2xl">
                 {{ $slot }}
             </div>
 
-            <p class="text-xs text-gray-400 mt-6">&copy; {{ date('Y') }} GrowCapital Ltd (formerly GrowthCapital) · License 11064258</p>
+            <p class="text-xs text-gray-400 mt-6">&copy; {{ date('Y') }} GrowCapital Ltd · License 09167133</p>
         </div>
     </body>
 </html>

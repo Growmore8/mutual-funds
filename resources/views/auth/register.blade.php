@@ -41,9 +41,6 @@
                     <img src="/logo.png?v={{ $brandV }}" class="w-9 h-9" onerror="this.style.display='none'">
                     <span class="leading-tight text-left">
                         <span class="block text-2xl lg:text-xl font-extrabold tracking-wide text-white lg:text-[#0a1730]">{{ $appName }}</span>
-                        @if (stripos($appName, 'growthcapital') === false)
-                            <span class="block text-[11px] text-gray-300 lg:text-gray-500">formerly GrowthCapital</span>
-                        @endif
                     </span>
                 </div>
 

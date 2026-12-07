@@ -60,7 +60,7 @@
                 @endforelse
             </tbody>
         </table>
-        <div class="foot">GrowCapital Ltd (formerly GrowthCapital) · License 11064258 · This statement is generated electronically.</div>
+        <div class="foot">GrowCapital Ltd · License 09167133 · This statement is generated electronically.</div>
     </div>
 </body>
 </html>

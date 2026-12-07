@@ -1,4 +1,4 @@
-// GrowthCapital Funds — minimal service worker (enables PWA install).
+// GrowCapital Funds — minimal service worker (enables PWA install).
 // Cache-first for immutable hashed build assets; network-first for navigations.
 const CACHE = 'gc-funds-v10';
 
@@ -11,7 +11,7 @@ self.addEventListener('message', (event) => {
 self.addEventListener('push', (event) => {
     let data = {};
     try { data = event.data ? event.data.json() : {}; } catch (e) { data = { body: event.data && event.data.text() }; }
-    const title = data.title || 'GrowthCapital';
+    const title = data.title || 'GrowCapital';
     event.waitUntil(self.registration.showNotification(title, {
         body: data.body || '',
         icon: '/logo.png',

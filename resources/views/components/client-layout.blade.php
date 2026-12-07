@@ -177,7 +177,7 @@
                     <button title="Log out" class="w-8 h-8 grid place-items-center rounded-lg text-gray-400 hover:text-red-300 hover:bg-white/10"><i class="fa-solid fa-right-from-bracket"></i></button>
                 </form>
             </div>
-            <p class="text-[10px] text-gray-500 mt-2 px-1">GrowCapital Ltd (formerly GrowthCapital) · © {{ date('Y') }}</p>
+            <p class="text-[10px] text-gray-500 mt-2 px-1">GrowCapital Ltd · © {{ date('Y') }}</p>
         </div>
     </aside>
     @endunless

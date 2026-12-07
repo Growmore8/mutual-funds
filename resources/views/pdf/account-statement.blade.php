@@ -107,7 +107,7 @@
         @endif
     @endforeach
 
-    <p class="sub" style="margin-top:24px">GrowCapital Ltd (formerly GrowthCapital) · This statement is generated electronically and is valid without signature.</p>
+    <p class="sub" style="margin-top:24px">GrowCapital Ltd · This statement is generated electronically and is valid without signature.</p>
 </div>
 </body>
 </html>

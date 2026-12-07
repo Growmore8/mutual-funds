@@ -24,7 +24,7 @@
             @endunless
             <hr style="border:0;border-top:1px solid #e4e9f0;margin:24px 0">
             <p style="font-size:12px;color:#8aa0bd;margin:0">This is an automated message from an unattended mailbox — please do not reply. For help, open a support ticket in your dashboard.</p>
-            <p style="font-size:12px;color:#8aa0bd;margin-top:10px">&copy; {{ date('Y') }} GrowCapital Ltd (formerly GrowthCapital) · All rights reserved.</p>
+            <p style="font-size:12px;color:#8aa0bd;margin-top:10px">&copy; {{ date('Y') }} GrowCapital Ltd · All rights reserved.</p>
         </div>
     </div>
 </body>
