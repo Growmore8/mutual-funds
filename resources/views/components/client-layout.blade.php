@@ -317,6 +317,46 @@
     </div>
 </div>
 
+@if (! $embed && (now()->month === 12 || (now()->month === 1 && now()->day <= 6)))
+{{-- Christmas snowfall (light; off for reduced-motion; never blocks taps) --}}
+<canvas id="snowfall" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45"></canvas>
+<script>
+(function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var c = document.getElementById('snowfall'), x = c.getContext('2d'), flakes = [], w, h, raf;
+    function make(anyY) {
+        return { x: Math.random() * w, y: anyY ? Math.random() * h : -10, r: .8 + Math.random() * 2.2,
+                 s: .3 + Math.random() * .9, d: Math.random() * 6.28, o: .4 + Math.random() * .5 };
+    }
+    function size() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth; h = window.innerHeight;
+        c.width = w * dpr; c.height = h * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var n = Math.min(70, Math.round(w / 18));
+        while (flakes.length < n) flakes.push(make(true));
+        flakes.length = n;
+    }
+    function tick() {
+        x.clearRect(0, 0, w, h);
+        for (var i = 0; i < flakes.length; i++) {
+            var f = flakes[i];
+            f.y += f.s; f.d += .012; f.x += Math.sin(f.d) * .4;
+            if (f.y > h + 8 || f.x < -8 || f.x > w + 8) { flakes[i] = make(false); continue; }
+            x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.2832);
+            x.fillStyle = 'rgba(255,255,255,' + f.o + ')'; x.fill();
+            x.lineWidth = .6; x.strokeStyle = 'rgba(140,165,200,' + (f.o * .45) + ')'; x.stroke();
+        }
+        raf = requestAnimationFrame(tick);
+    }
+    size(); tick();
+    window.addEventListener('resize', size);
+    document.addEventListener('visibilitychange', function () {
+        cancelAnimationFrame(raf); if (!document.hidden) tick();
+    });
+})();
+</script>
+@endif
+
 <script>
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
