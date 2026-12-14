@@ -70,7 +70,7 @@
         </div>
     @endif
 
-    {{-- Christmas season banner (auto 1 Dec – 6 Jan) --}}
+    {{-- Christmas season banner (auto 1–31 Dec) --}}
     <x-christmas-banner />
 
     {{-- FIFA World Cup 2026 promo (auto-hides after the final) --}}

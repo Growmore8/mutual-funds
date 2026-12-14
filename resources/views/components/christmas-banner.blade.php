@@ -1,7 +1,7 @@
-{{-- Christmas season banner on the client home (auto 1 Dec – 6 Jan). Self-styled: no Tailwind rebuild needed. --}}
+{{-- Christmas season banner on the client home (auto 1–31 Dec). Self-styled: no Tailwind rebuild needed. --}}
 @php
     $m = now()->month; $d = now()->day;
-    $active = $m === 12 || ($m === 1 && $d <= 6);
+    $active = $m === 12;
     $year = $m === 1 ? now()->year : now()->year + 1;
     // The bonus line is only relevant before a client's first approved deposit.
     $firstDeposit = $active && auth()->check()

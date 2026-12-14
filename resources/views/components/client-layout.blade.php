@@ -318,7 +318,7 @@
     </div>
 </div>
 
-@if (! $embed && (now()->month === 12 || (now()->month === 1 && now()->day <= 6)))
+@if (! $embed && now()->month === 12)
 {{-- Christmas snowfall (light; off for reduced-motion; never blocks taps) --}}
 <canvas id="snowfall" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45"></canvas>
 <script>
