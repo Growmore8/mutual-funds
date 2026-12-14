@@ -17,13 +17,14 @@
     <script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();</script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @include('partials.xmas-hat')
 </head>
 <body class="h-full bg-gray-100 text-gray-800">
 <div x-data="{ open: false }" class="min-h-full">
     {{-- Sidebar --}}
     <aside class="fixed inset-y-0 left-0 w-64 bg-[#0a1730] text-gray-300 hidden lg:flex flex-col">
         <div class="px-6 h-16 shrink-0 border-b border-white/[0.06] flex items-center gap-2.5">
-            <img src="/logo.png?v={{ $brandV }}" alt="" class="w-9 h-9 shrink-0" onerror="this.style.display='none'">
+            <span class="xm-hat"><img src="/logo.png?v={{ $brandV }}" alt="" class="w-9 h-9 shrink-0" onerror="this.style.display='none'"></span>
             <div class="text-white font-bold text-lg leading-tight">{{ $appName }}<span class="block text-xs font-normal text-gray-400">Fund Admin</span></div>
         </div>
         <nav class="flex-1 px-3 py-4 space-y-1 text-sm overflow-y-auto">

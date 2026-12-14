@@ -15,12 +15,13 @@
         .gi:focus{border-color:#10b981;box-shadow:0 0 0 2px rgba(16,185,129,.25);outline:none}
         .gi option{color:#111827}
     </style>
+    @include('partials.xmas-hat')
 </head>
 <body class="h-full bg-[#070b16] text-gray-200">
 <div class="flex items-center justify-center p-4" style="min-height:100vh;min-height:100dvh">
     <div class="w-full max-w-md rounded-3xl p-7" style="background:#0f1b38;box-shadow:0 20px 60px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.08)">
         <div class="flex items-center gap-2 mb-5">
-            <img src="/logo.png?v={{ $brandV }}" class="w-9 h-9" onerror="this.style.display='none'">
+            <span class="xm-hat"><img src="/logo.png?v={{ $brandV }}" class="w-9 h-9" onerror="this.style.display='none'"></span>
             <span class="text-xl font-extrabold text-white">{{ $appName }}</span>
         </div>
 

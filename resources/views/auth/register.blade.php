@@ -23,6 +23,7 @@
             select.ginput option{background:#fff;color:#111827}
         }
     </style>
+    @include('partials.xmas-hat')
 </head>
 <body class="h-full bg-[#070b16] text-gray-200">
 
@@ -38,7 +39,7 @@
         <div class="flex flex-col justify-end lg:justify-center min-h-screen lg:min-h-0 lg:py-8">
             <div class="w-full max-w-sm mx-auto px-6 lg:px-8 pt-32 lg:pt-0 relative z-10 text-center lg:text-left" style="padding-bottom:max(2rem,env(safe-area-inset-bottom))">
                 <div class="flex items-center justify-center lg:justify-start gap-2 mb-5">
-                    <img src="/logo.png?v={{ $brandV }}" class="w-9 h-9" onerror="this.style.display='none'">
+                    <span class="xm-hat"><img src="/logo.png?v={{ $brandV }}" class="w-9 h-9" onerror="this.style.display='none'"></span>
                     <span class="leading-tight text-left">
                         <span class="block text-2xl lg:text-xl font-extrabold tracking-wide text-white lg:text-[#0a1730]">{{ $appName }}</span>
                     </span>

@@ -85,6 +85,7 @@
         .gc-bar-track{width:180px;height:4px;border-radius:9999px;background:rgba(255,255,255,.08);overflow:hidden}
         .gc-bar-track > i{display:block;width:40%;height:100%;border-radius:9999px;background:linear-gradient(90deg,transparent,#10b981,#34d399);animation:gcBar 1.1s ease-in-out infinite}
     </style>
+    @include('partials.xmas-hat')
 </head>
 <body class="min-h-screen bg-gray-50 text-gray-800 dark:bg-[#070d1f] dark:text-gray-200" x-data="{ sheet: false }">
 
@@ -93,7 +94,7 @@
 <div id="gc-splash" class="fixed inset-0 z-[200] flex-col items-center justify-center" style="background:radial-gradient(1000px 600px at 50% 18%,rgba(16,185,129,.16),transparent 60%),linear-gradient(165deg,#0a1f1b 0%,#070b16 55%)">
     <div class="text-center px-8">
         <div class="gc-logo-box mx-auto w-24 h-24 rounded-[26px] grid place-items-center bg-white/[0.06] ring-1 ring-emerald-400/30">
-            <img src="/logo.png?v={{ $brandV }}" alt="" class="w-14 h-14" onerror="this.style.display='none'">
+            <span class="xm-hat"><img src="/logo.png?v={{ $brandV }}" alt="" class="w-14 h-14" onerror="this.style.display='none'"></span>
         </div>
         <div class="gc-splash-fade">
             <p class="mt-6 text-3xl font-extrabold text-white tracking-wide">{!! preg_replace('/(capital)/i', '<span class="text-emerald-400">$1</span>', e($appName)) !!}</p>
@@ -123,7 +124,7 @@
     @unless ($embed)
     <aside class="hidden lg:flex lg:flex-col w-64 bg-[#0a1730] text-gray-300 fixed inset-y-0">
         <div class="px-6 h-16 shrink-0 border-b border-white/[0.06] flex items-center gap-2.5">
-            <img src="/logo.png?v={{ $brandV }}" alt="" class="w-9 h-9 shrink-0" onerror="this.style.display='none'">
+            <span class="xm-hat"><img src="/logo.png?v={{ $brandV }}" alt="" class="w-9 h-9 shrink-0" onerror="this.style.display='none'"></span>
             <div class="text-white font-bold text-lg leading-tight">{{ $appName }}<span class="block text-xs font-normal text-gray-400">Mutual Funds</span></div>
         </div>
         <nav class="flex-1 px-3 py-4 space-y-1 text-sm overflow-y-auto">
@@ -189,7 +190,7 @@
         <header class="bg-white/95 border-b border-gray-200 dark:bg-[#0a1730]/80 dark:border-white/[0.06] backdrop-blur sticky top-0 z-30 safe-t">
             <div class="px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
                 <div class="flex items-center gap-2 min-w-0 lg:hidden">
-                    <img src="/logo.png?v={{ $brandV }}" alt="" class="w-8 h-8 shrink-0" onerror="this.style.display='none'">
+                    <span class="xm-hat"><img src="/logo.png?v={{ $brandV }}" alt="" class="w-8 h-8 shrink-0" onerror="this.style.display='none'"></span>
                     <span class="font-bold text-[#0a1730] dark:text-white truncate">{{ $appName }}</span>
                 </div>
                 <div class="hidden lg:block"></div>
